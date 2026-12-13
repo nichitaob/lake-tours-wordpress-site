@@ -1,0 +1,16 @@
+{
+  "name": "15-site-firma-redesign",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node scripts/check.mjs",
+    "start": "wp-playground-cli server --blueprint=blueprint.json --mount=./mal:/wordpress/wp-content/plugins/mal --port=9415",
+    "screens": "node scripts/screens.mjs"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@fontsource-variable/brygada-1918": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@wp-playground/cli": "^3.1.64",
+    "playwright": "^1.66.0"
+  }
+}

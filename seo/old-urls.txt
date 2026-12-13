@@ -1,0 +1,10 @@
+/index.html
+/kayak.html
+/trips/forest
+/boats.php
+/double
+/morning
+/rates
+/groups
+/photos
+/book

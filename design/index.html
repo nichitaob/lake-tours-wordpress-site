@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malivâsla · Visual guide</title>
+<link rel="stylesheet" href="../mal/site.css">
+<style>
+body main .sample{font-size:clamp(65px,8vw,144px)}
+main{max-width:1440px;margin:auto}section{display:flex;gap:16px;flex-wrap:wrap}
+figure{margin:0;flex:1 1 140px}figure div{height:116px;margin-bottom:10px}
+section .trip{max-width:520px}main p{max-width:68ch}main .album img{height:auto}
+@media(max-width:700px){body main .sample{font-size:15vw}}
+</style>
+<main>
+<h1>Malivâsla<br>Visual guide</h1>
+<a href="tokens.json">Open tokens.json ↗</a>
+<h2>Colours</h2>
+<section>
+<figure><div style="background:#102f2b"></div>Text and footer #102F2B</figure>
+<figure><div style="background:#ff935c"></div>Action #FF935C</figure>
+<figure><div style="background:#ef723e"></div>Sun #EF723E</figure>
+<figure><div style="background:white"></div>White #FFFFFF</figure>
+<figure><div style="background:var(--paper);outline:1px solid"></div>Background #F7F6F0</figure>
+</section>
+<h2>Typography</h2>
+<h1 class="sample" style="font-weight:400;line-height:.99;letter-spacing:-.06em">Lake Arin,<br><em>at your pace.</em></h1>
+<p>Set the hero in Brygada 1918 at weight 400. Use 115.2 px at 1440 px and 58.5 px at 390 px, with 99% line height and −6% tracking. Italicise the second line.</p>
+<h3>The Alder Trail</h3>
+<p>Use Brygada 1918 at weight 500 for tour titles (43 / 28 px) and section headings (65 / 38 px), with 104% line height and −4.5% tracking. Set body text in Manrope at weight 500, 18 / 16 px, with 155% line height.</p>
+<h2>Grid and spacing</h2>
+<p>In Figma, start with a 1440 px frame, six flexible columns, 86 px margins and 29 px gutters. Each of the first two tours spans three columns. The remaining tours span two each. Use one 351 px column at 390 px. Navigation collapses at 960 px and tours stack at 700 px.</p>
+<p>Use 8, 12, 16, 24, 28, 32 and 48 px spacing. On desktop, leave 7–10% of the frame width between sections.</p>
+<h2>Buttons</h2>
+<section><a href="#tour" class="cta">Explore tours ↓</a><a href="#tour" class="cta dark">Book ↗</a></section>
+<p>Use horizontal Auto Layout, Manrope 750 at 16 px and a 50 px corner radius. Set horizontal and vertical padding to 26 × 16 px or 24 × 14 px in navigation. Raise buttons 3 px on hover. Use a 3 px focus outline.</p>
+<h2 id="tour">Tour card</h2>
+<section><a class="trip" href="#gallery"><img src="../mal/assets/7.webp" alt="Red kayak"><h3>Kayaking for Beginners ↗</h3>10:00 · 1 hr · €13 per person</a></section>
+<p>Use Fill with a 1.55:1 crop for featured tours and 1.25:1 for the others. Leave 18 px below the image and 8 px between the title and details.</p>
+<h2 id="gallery">Gallery</h2>
+<div class="album"><img src="../mal/assets/4.webp" alt="Green kayak"><img src="../mal/assets/3.webp" alt="Paddles"><img src="../mal/assets/9.webp" alt="Sunset"></div>
+<p>Use three columns with 16 px gaps. On mobile, place one wide image above two smaller images with an 8 px gap. On the site, photos zoom to 105% inside the frame on hover. Selecting a photo opens it against a dark background.</p>
+<a href="../mal/assets/credits.txt">Photos: Unsplash ↗</a></main></html>
