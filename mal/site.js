@@ -51,7 +51,7 @@ if(form)form.onsubmit=async e=>{
  button.disabled=true
  output.textContent='Sending…'
  try{
-  const res=await fetch('/contact/',{method:'POST',body:new FormData(form)})
+  const res=await fetch(form.action,{method:'POST',body:new FormData(form)})
   const {success,data}=await res.json()
   if(!success){output.textContent=data;return}
   output.textContent='Request #'+data.number+' received.'+(data.demo?' No email was sent.':'')
