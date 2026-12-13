@@ -1,6 +1,6 @@
 # Staging handoff
 
-The demo runs in a disposable Playground instance. The blueprint requests no indexing and rebuilds its database each time. For a real migration, take a backup and use a separate access-controlled staging host. Inventory content, search landing pages and media first. Replace the sample URL list and the exact path map, including any trailing slash variants. Preserve unchanged paths. Review titles, excerpts, canonicals and sitemap URLs on the target host before enabling indexing. The test expects 17 published URLs. Update its fixture count with the inventory. The seed is for a fresh Playground instance.
+Keep the demo local. The blueprint requests no indexing and rebuilds its database each time. For a real migration, take a backup and use a separate access-controlled staging host. Inventory content, search landing pages and media first. Replace the sample URL list and the exact path map, including any trailing slash variants. Preserve unchanged paths. Review titles, excerpts, canonicals and sitemap URLs on the target host before enabling indexing. The test expects 17 published URLs. Update its fixture count with the inventory. The seed is for a fresh local Playground only.
 
 ## Requests
 

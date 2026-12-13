@@ -1,40 +1,142 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Malivâsla · Visual guide</title>
-<link rel="stylesheet" href="../mal/site.css">
-<style>
-body main .sample{font-size:clamp(65px,8vw,144px)}
-main{max-width:1440px;margin:auto}section{display:flex;gap:16px;flex-wrap:wrap}
-figure{margin:0;flex:1 1 140px}figure div{height:116px;margin-bottom:10px}
-section .trip{max-width:520px}main p{max-width:68ch}main .album img{height:auto}
-@media(max-width:700px){body main .sample{font-size:15vw}}
-</style>
-<main>
-<h1>Malivâsla<br>Visual guide</h1>
-<a href="tokens.json">Open tokens.json ↗</a>
-<h2>Colours</h2>
-<section>
-<figure><div style="background:#102f2b"></div>Text and footer #102F2B</figure>
-<figure><div style="background:#ff935c"></div>Action #FF935C</figure>
-<figure><div style="background:#ef723e"></div>Sun #EF723E</figure>
-<figure><div style="background:white"></div>White #FFFFFF</figure>
-<figure><div style="background:var(--paper);outline:1px solid"></div>Background #F7F6F0</figure>
-</section>
-<h2>Typography</h2>
-<h1 class="sample" style="font-weight:400;line-height:.99;letter-spacing:-.06em">Lake Arin,<br><em>at your pace.</em></h1>
-<p>Set the hero in Brygada 1918 at weight 400. Use 115.2 px at 1440 px and 58.5 px at 390 px, with 99% line height and −6% tracking. Italicise the second line.</p>
-<h3>The Alder Trail</h3>
-<p>Use Brygada 1918 at weight 500 for tour titles (43 / 28 px) and section headings (65 / 38 px), with 104% line height and −4.5% tracking. Set body text in Manrope at weight 500, 18 / 16 px, with 155% line height.</p>
-<h2>Grid and spacing</h2>
-<p>In Figma, start with a 1440 px frame, six flexible columns, 86 px margins and 29 px gutters. Each of the first two tours spans three columns. The remaining tours span two each. Use one 351 px column at 390 px. Navigation collapses at 960 px and tours stack at 700 px.</p>
-<p>Use 8, 12, 16, 24, 28, 32 and 48 px spacing. On desktop, leave 7–10% of the frame width between sections.</p>
-<h2>Buttons</h2>
-<section><a href="#tour" class="cta">Explore tours ↓</a><a href="#tour" class="cta dark">Book ↗</a></section>
-<p>Use horizontal Auto Layout, Manrope 750 at 16 px and a 50 px corner radius. Set horizontal and vertical padding to 26 × 16 px or 24 × 14 px in navigation. Raise buttons 3 px on hover. Use a 3 px focus outline.</p>
-<h2 id="tour">Tour card</h2>
-<section><a class="trip" href="#gallery"><img src="../mal/assets/7.webp" alt="Red kayak"><h3>Kayaking for Beginners ↗</h3>10:00 · 1 hr · €13 per person</a></section>
-<p>Use Fill with a 1.55:1 crop for featured tours and 1.25:1 for the others. Leave 18 px below the image and 8 px between the title and details.</p>
-<h2 id="gallery">Gallery</h2>
-<div class="album"><img src="../mal/assets/4.webp" alt="Green kayak"><img src="../mal/assets/3.webp" alt="Paddles"><img src="../mal/assets/9.webp" alt="Sunset"></div>
-<p>Use three columns with 16 px gaps. On mobile, place one wide image above two smaller images with an 8 px gap. On the site, photos zoom to 105% inside the frame on hover. Selecting a photo opens it against a dark background.</p>
-<a href="../mal/assets/credits.txt">Photos: Unsplash ↗</a></main></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Malivâsla — Style Guide &amp; Visual System</title>
+  <link rel="stylesheet" href="../mal/site.css">
+  <style>
+    .sg-wrap { max-width: 1280px; margin: 0 auto; padding: 64px clamp(20px, 5vw, 64px) 120px; }
+    .sg-head { border-bottom: 1px solid var(--line); padding-bottom: 40px; margin-bottom: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+    .sg-sec { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+    .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 16px; margin-top: 24px; }
+    .sg-swatch { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .sg-swatch-chip { height: 96px; }
+    .sg-swatch-meta { padding: 14px; font-size: 14px; }
+    .sg-swatch-meta strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .sg-swatch-meta code { color: var(--muted); font-size: 13px; }
+    .sg-type-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .sg-type-meta { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .sg-grid-demo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; margin-top: 24px; }
+    .sg-grid-col { background: rgba(13, 51, 45, 0.08); border: 1px dashed rgba(13, 51, 45, 0.25); padding: 18px 0; text-align: center; font-size: 13px; font-weight: 700; border-radius: 6px; }
+    .sg-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 24px; }
+    .sg-dark-strip { background: var(--forest); color: var(--paper); padding: 32px; border-radius: 16px; margin-top: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+    @media (max-width: 720px) {
+      .sg-type-row { grid-template-columns: 1fr; gap: 8px; }
+      .sg-grid-demo { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sg-wrap">
+    <header class="sg-head">
+      <div>
+        <span class="eyebrow">Design System · 2026</span>
+        <h1 style="margin-top: 12px; margin-bottom: 12px;">Malivâsla<br><em>Style Guide</em></h1>
+        <p style="max-width: 58ch; color: var(--muted); margin: 0;">Visual direction: <strong>Quiet morning on Lake Arin</strong> — deep forest ink, warm mist paper, sunset-kayak orange accents, generous editorial photography, and calm GSAP + Lenis motion.</p>
+      </div>
+      <div class="sg-row" style="margin: 0;">
+        <a class="cta dark" href="tokens.json">tokens.json ↗</a>
+        <a class="cta ghost" href="README.md">Design research ↗</a>
+      </div>
+    </header>
+
+    <section>
+      <span class="eyebrow">01 · Colour Palette</span>
+      <h2>Forest, morning mist &amp; sunset kayak</h2>
+      <p style="max-width: 62ch; color: var(--muted);">One base colour (deep lake forest), one warm accent (kayak orange / terracotta), and three calm paper neutrals. Every foreground/background pair is checked to WCAG AA or AAA.</p>
+      <div class="sg-swatches">
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:#0d332d"></div><div class="sg-swatch-meta"><strong>Deep Forest</strong><code>#0D332D · 13.5:1</code></div></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:#164740"></div><div class="sg-swatch-meta"><strong>Pine Surface</strong><code>#164740 · Dark cards</code></div></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:#f5f2ea;border-bottom:1px solid #d6d0c2"></div><div class="sg-swatch-meta"><strong>Morning Mist</strong><code>#F5F2EA · Primary bg</code></div></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:#ebe6da"></div><div class="sg-swatch-meta"><strong>Shore Sand</strong><code>#EBE6DA · Alt band</code></div></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:#ffffff;border-bottom:1px solid #d6d0c2"></div><div class="sg-swatch-meta"><strong>Crisp Surface</strong><code>#FFFFFF · Cards/Forms</code></div></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:#f4905c"></div><div class="sg-swatch-meta"><strong>Kayak Orange</strong><code>#F4905C · 5.5:1 ink</code></div></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:#9e3a12"></div><div class="sg-swatch-meta"><strong>Terracotta Text</strong><code>#9E3A12 · 5.6:1 sand</code></div></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:#4a5d58"></div><div class="sg-swatch-meta"><strong>Muted Pine</strong><code>#4A5D58 · 6.5:1 bg</code></div></div>
+      </div>
+    </section>
+
+    <section class="sg-sec">
+      <span class="eyebrow">02 · Typography</span>
+      <h2>Brygada 1918 + Manrope</h2>
+      <p style="max-width: 62ch; color: var(--muted);">Hosted locally as variable WOFF2 subsets (`latin` + `latin-ext`, roman + true italic for Brygada 1918) with <code>font-display: swap</code>. Fixed modular scale: 14 / 16 / 20 / 28 / 40 / 64.</p>
+      <div class="sg-type-row">
+        <div class="sg-type-meta">Hero Display<br>46–96 px · 400</div>
+        <div style="font:400 clamp(44px,6vw,88px)/0.98 Brygada,Georgia,serif;letter-spacing:-.045em">Lake Arin, <em>at your pace.</em></div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-meta">Section H2<br>36–56 px · 500</div>
+        <div style="font:500 clamp(32px,4vw,52px)/1.06 Brygada,Georgia,serif;letter-spacing:-.035em">Five routes from two quiet piers</div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-meta">Card H3<br>24–30 px · 500</div>
+        <div style="font:500 28px/1.15 Brygada,Georgia,serif;letter-spacing:-.025em">Kayaking for Beginners</div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-meta">Lead Text<br>20 px · 500</div>
+        <div style="font:500 20px/1.55 Manrope,sans-serif;max-width:56ch">Small guided departures for up to eight guests. Your life jacket, paddle, dry bag and shore briefing are included in every booking.</div>
+      </div>
+      <div class="sg-type-row">
+        <div class="sg-type-meta">Body / Caption<br>16 px / 14 px</div>
+        <div style="font:500 16px/1.65 Manrope,sans-serif;max-width:60ch;color:var(--muted)">We launch from Arin Pier and Reed Pier between May and September. No previous paddling experience is required for the morning beginner route or evening boat ride.</div>
+      </div>
+    </section>
+
+    <section class="sg-sec">
+      <span class="eyebrow">03 · 12-Column Grid</span>
+      <h2>Editorial layout &amp; rhythm</h2>
+      <p style="max-width: 62ch; color: var(--muted);">12 flexible columns inside a 1360 px container with 28 px desktop gutters. Featured tours span 6 columns each; secondary tours span 4 columns each; mobile collapses cleanly to 1 column at 375 px.</p>
+      <div class="sg-grid-demo" aria-hidden="true">
+        <div class="sg-grid-col">1</div><div class="sg-grid-col">2</div><div class="sg-grid-col">3</div><div class="sg-grid-col">4</div>
+        <div class="sg-grid-col">5</div><div class="sg-grid-col">6</div><div class="sg-grid-col">7</div><div class="sg-grid-col">8</div>
+        <div class="sg-grid-col">9</div><div class="sg-grid-col">10</div><div class="sg-grid-col">11</div><div class="sg-grid-col">12</div>
+      </div>
+    </section>
+
+    <section class="sg-sec">
+      <span class="eyebrow">04 · Actions &amp; Surfaces</span>
+      <h2>Buttons, badges &amp; tour cards</h2>
+      <div class="sg-row">
+        <a href="#cards" class="cta">Book a tour ↗</a>
+        <a href="#cards" class="cta dark">Explore routes ↓</a>
+        <a href="#cards" class="cta ghost">View all prices ↗</a>
+        <span class="badge">Beginner friendly</span>
+        <span class="badge badge-accent">Tour of the day</span>
+      </div>
+      <div class="sg-dark-strip">
+        <div>
+          <span class="eyebrow" style="color:var(--orange)">Dark Band Preview</span>
+          <h3 style="margin:6px 0 0;color:var(--paper)">Private piers &amp; calm safety briefings</h3>
+        </div>
+        <a href="#cards" class="cta">Request a date ↗</a>
+      </div>
+      <div id="cards" class="trips" style="margin-top:36px">
+        <a class="trip" href="#cards">
+          <div class="trip-media"><img src="../mal/assets/7.webp" alt="Red kayak in a wooded bay"><span class="badge">Beginner</span></div>
+          <div class="trip-body">
+            <div class="trip-meta"><span>10:00 · 1 hr</span><strong>€13 / person</strong></div>
+            <h3>Kayaking for Beginners ↗</h3>
+            <p>Sheltered bay practice and wooded shoreline route designed for first-time paddlers.</p>
+          </div>
+        </a>
+        <a class="trip" href="#cards">
+          <div class="trip-media"><img src="../mal/assets/9.webp" alt="Boat in the evening light"><span class="badge">All levels</span></div>
+          <div class="trip-body">
+            <div class="trip-meta"><span>18:30 · 1 hr 30 min</span><strong>€18 / person</strong></div>
+            <h3>Sunset Boat Tour ↗</h3>
+            <p>Your guide handles the oars while you photograph golden light across the reed beds.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="sg-sec">
+      <span class="eyebrow">05 · Motion &amp; Accessibility</span>
+      <h2>GSAP ScrollTrigger + Lenis</h2>
+      <p style="max-width: 66ch; color: var(--muted);">Smooth wheel inertia on desktop via local <code>lenis.min.js</code>, synced to <code>ScrollTrigger</code>. Section entrances, subtle image parallax, and the pinned Lake Arin route map are gated inside <code>gsap.matchMedia('(prefers-reduced-motion: no-preference)')</code>. Touch scroll stays native on mobile.</p>
+      <p style="margin-top: 20px;"><a href="../mal/assets/credits.txt" style="text-decoration:underline;">Photo credits (Unsplash) ↗</a></p>
+    </section>
+  </div>
+</body>
+</html>

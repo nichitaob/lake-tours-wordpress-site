@@ -1,15 +1,6 @@
 node_modules/
-.npm-cache/
-.runtime/
-data/
-.env
-.env.*
-!.env.example
-*.log
 .work/
 .taste-skill/
-.playwright-cli/
 NOTITE.md
-SARCINA*.md
-.DS_Store
-Thumbs.db
+SARCINA.md
+SARCINA2.md

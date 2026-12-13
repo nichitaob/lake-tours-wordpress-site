@@ -12,7 +12,7 @@
         "blogdescription": "Boat and kayak tours on Lake Arin",
         "timezone_string": "Europe/Chisinau",
         "permalink_structure": "/%postname%/",
-        "blog_public": "0",
+        "blog_public": "1",
         "elementor_disable_color_schemes": "yes",
         "elementor_disable_typography_schemes": "yes",
         "elementor_google_font": "0"
