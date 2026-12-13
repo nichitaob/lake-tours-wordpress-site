@@ -273,12 +273,7 @@ if(window.gsap && window.ScrollTrigger){
    })
   }
 
-  /* Subtle scrubbed image parallax on desktop */
   if(window.innerWidth>=960){
-   all('[data-parallax] img').forEach(img=>{
-    gsap.fromTo(img,{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}})
-   })
-
    /* Single purposeful pinned sequence: Lake Arin 5-route map pinned beside route steps */
    if(mapSection && setActiveRoute){
     const routeOrder=all('#lake-map [data-route-btn]').map(b=>b.dataset.routeBtn)
@@ -304,5 +299,14 @@ if(window.gsap && window.ScrollTrigger){
    if(rafFn)gsap.ticker.remove(rafFn)
    if(lenis)lenis.destroy()
   }
+ })
+ mm.add('(min-width: 960px) and (prefers-reduced-motion: no-preference)',()=>{
+  all('[data-parallax] img').forEach(img=>{
+   // Keep 6% on each side of the crop for the 5% travel.
+   gsap.fromTo(img,{scale:1.12,yPercent:-5},{
+    scale:1.12,yPercent:5,ease:'none',
+    scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}
+   })
+  })
  })
 }
